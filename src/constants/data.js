@@ -1,19 +1,19 @@
 export const experiences = [
-  // {
-  //   "from": "August 2025",
-  //   "to": "Present",
-  //   "role": "SSE",
-  //   "company": "BrowserStack",
-  //   "url": "https://www.browserstack.com/",
-  //   "description": ""
-  // },
+  {
+    "from": "August 2025",
+    "to": "Present",
+    "role": "SSE",
+    "company": "BrowserStack",
+    "url": "https://www.browserstack.com/",
+    "description": ""
+  },
   {
     "from": "November 2022",
     "to": "April 2025",
     "role": "SDE-2",
     "company": "Nova Benefits",
     "url": "https://www.novabenefits.com/",
-    "description": "Built notification engine from scratch; scaled capacity 6x monthly to support 10x increase in client base and associated notifications. Integrated 3rd-party insurance APIs, reducing claim processing times by 30 minutes per claim for 10 claims associates."
+    "description": "Led an end-to-end Kubernetes migration to production, reducing deployment time by 40%. Integrated 3rd-party insurance APIs, reducing claim processing times by 30 minutes per claim for 10 claims associates."
   },
   {
     "from": "November 2020",
@@ -21,7 +21,7 @@ export const experiences = [
     "role": "SDE-1",
     "company": "Nova Benefits",
     "url": "https://www.novabenefits.com/",
-    "description": "I work on Frontend as well as on Backend. With Vue2 in the Frontend and communicating with GraphQL API with Postgres, Typescript in the Backend worked on various interfaces and integrations. Also helped the company in adding RASA as the NLU Layer in one of the internal applications."
+    "description": "Built notification engine from scratch; scaled capacity 6x monthly to support 10x increase in client base and associated notifications. I worked on Frontend as well as on Backend. With Vue2 in the Frontend and communicating with GraphQL API with Postgres, Typescript in the Backend worked on various interfaces and integrations. Also helped the company in adding RASA as the NLU Layer in one of the internal applications."
   },
   {
     "from": "January 2020",
