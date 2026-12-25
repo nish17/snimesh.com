@@ -1,13 +1,13 @@
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import handler, { tokenize, scoreChunk, retrieveChunks, buildSystemPrompt, config } from './chat.mjs';
+import handler, { buildSystemPrompt, config } from './chat.mjs';
 
-const facts = JSON.parse(
-  readFileSync(new URL('../../../knowledge/facts.json', import.meta.url), 'utf-8')
-).map((fact) => ({ ...fact, tokens: tokenize(fact.text) }));
+const readKnowledge = (name) =>
+  JSON.parse(readFileSync(new URL(`../../../knowledge/${name}`, import.meta.url), 'utf-8'));
 
-const RETRIEVAL_THRESHOLD = 1;
+const facts = readKnowledge('facts.json');
+const recruiterQuestions = readKnowledge('recruiter-questions.json');
 
 const ALLOWED_ORIGIN = 'https://www.snimesh.com';
 
@@ -53,71 +53,64 @@ afterEach(() => {
   console.log = originalConsoleLog;
 });
 
-// --- Unit tests for pure retrieval helpers ---
+// --- Prompt ---
 
-test('tokenize lowercases, strips punctuation, and drops very short tokens', () => {
-  assert.deepEqual(tokenize('Node.js is a great tool!'), ['node', 'great', 'tool']);
-});
-
-test('tokenize drops curated stopwords so function words do not inflate scores', () => {
-  assert.deepEqual(tokenize('does he know react'), ['know', 'react']);
-});
-
-test('scoreChunk counts distinct overlapping tokens', () => {
-  const score = scoreChunk(['nova', 'benefits', 'notification'], ['nova', 'benefits', 'engine']);
-  assert.equal(score, 2);
-});
-
-test('retrieveChunks sorts facts by score descending', () => {
-  const facts = [
-    { id: 'a', text: 'irrelevant', tokens: ['irrelevant'] },
-    { id: 'b', text: 'nova benefits notification engine', tokens: ['nova', 'benefits', 'notification', 'engine'] },
-  ];
-  const top = retrieveChunks('nova benefits notification', facts, 2);
-  assert.equal(top[0].id, 'b');
-  assert.ok(top[0].score > top[1].score);
-});
-
-test('buildSystemPrompt embeds chunk text and grounding/third-person instructions', () => {
+test('buildSystemPrompt embeds fact text and grounding/third-person instructions', () => {
   const prompt = buildSystemPrompt([{ id: 'x', text: 'Nimesh built X.' }]);
   assert.match(prompt, /third person/i);
   assert.match(prompt, /Nimesh built X\./);
 });
 
-test('natural recruiter questions score above the retrieval threshold against facts.json', () => {
-  const questions = [
-    'what tech stack is he good at?',
-    'does he know react?',
-    'what companies has he worked at?',
-    'how many years of experience does he have?',
-  ];
-  for (const question of questions) {
-    const top = retrieveChunks(question, facts, 4);
-    assert.ok(
-      (top[0]?.score ?? 0) >= RETRIEVAL_THRESHOLD,
-      `expected "${question}" to retrieve at least one chunk, score=${top[0]?.score ?? 0}`
-    );
-  }
-});
+// --- Recruiter question set (knowledge/recruiter-questions.json) ---
 
-test('off-topic questions including compensation stay below the retrieval threshold', () => {
-  const questions = [
-    'Can you recommend a good pizza restaurant nearby?',
-    'what is his salary?',
-    'what is the weather in mumbai?',
-  ];
-  for (const question of questions) {
-    const top = retrieveChunks(question, facts, 4);
-    assert.ok(
-      (top[0]?.score ?? 0) < RETRIEVAL_THRESHOLD,
-      `expected "${question}" to be refused, score=${top[0]?.score ?? 0} id=${top[0]?.id}`
-    );
-  }
+for (const { question, facts: expected } of recruiterQuestions.answerable) {
+  test(`"${question}" reaches the model with the facts that answer it`, async () => {
+    let messages;
+    globalThis.fetch = async (url, options) => {
+      messages = JSON.parse(options.body).messages;
+      return groqSuccessResponse('An answer.');
+    };
+
+    const res = await handler(makeRequest(question));
+    const data = await res.json();
+
+    assert.equal(data.grounded, true);
+    assert.equal(data.reply, 'An answer.');
+    assert.ok(messages, 'expected the question to reach the model');
+    assert.equal(messages[1].content, question);
+
+    for (const [id, phrase] of Object.entries(expected)) {
+      const fact = facts.find((entry) => entry.id === id);
+      assert.ok(fact, `no fact with id ${id}`);
+      assert.ok(fact.text.includes(phrase), `fact ${id} no longer mentions "${phrase}"`);
+      assert.ok(messages[0].content.includes(fact.text), `fact ${id} is missing from the prompt`);
+    }
+  });
+}
+
+for (const question of recruiterQuestions.notCovered) {
+  test(`"${question}" returns the standard refusal when the model says it is not covered`, async () => {
+    globalThis.fetch = async () => groqSuccessResponse('NO_INFO');
+
+    const res = await handler(makeRequest(question));
+    const data = await res.json();
+
+    assert.equal(res.status, 200);
+    assert.equal(data.grounded, false);
+    assert.match(data.reply, /don't have that info/i);
+    assert.doesNotMatch(data.reply, /NO_INFO/);
+  });
+}
+
+test('the prompt tells the model how to decline uncovered questions and not to present past roles as current', () => {
+  const prompt = buildSystemPrompt(facts);
+  assert.match(prompt, /reply with exactly NO_INFO/);
+  assert.match(prompt, /never describe a role that has an end date as his current job/i);
 });
 
 // --- Integration tests for the handler ---
 
-test('happy path: a well-matched question returns a grounded reply from Groq', async () => {
+test('happy path: a question returns a grounded reply from Groq', async () => {
   let capturedRequest;
   globalThis.fetch = async (url, options) => {
     capturedRequest = { url, body: JSON.parse(options.body) };
@@ -136,24 +129,7 @@ test('happy path: a well-matched question returns a grounded reply from Groq', a
   assert.match(capturedRequest.body.messages[0].content, /third person/i);
 });
 
-test('happy path: an unrelated question scores below threshold and returns the static refusal with no provider call', async () => {
-  let fetchCalled = false;
-  globalThis.fetch = async () => {
-    fetchCalled = true;
-    throw new Error('fetch should not have been called');
-  };
-
-  const req = makeRequest('Can you recommend a good pizza restaurant nearby?');
-  const res = await handler(req);
-  const data = await res.json();
-
-  assert.equal(res.status, 200);
-  assert.equal(data.grounded, false);
-  assert.match(data.reply, /don't have that info/i);
-  assert.equal(fetchCalled, false);
-});
-
-test('edge case: empty message returns 400 with no scoring or provider call', async () => {
+test('edge case: empty message returns 400 with no provider call', async () => {
   let fetchCalled = false;
   globalThis.fetch = async () => {
     fetchCalled = true;
@@ -222,7 +198,7 @@ test('error path: both providers failing returns a provider error, not a knowled
   assert.equal(entry.providerError, true);
 });
 
-test('error path: a request with a mismatched Origin header is rejected before any scoring or provider call', async () => {
+test('error path: a request with a mismatched Origin header is rejected before any provider call', async () => {
   let fetchCalled = false;
   globalThis.fetch = async () => {
     fetchCalled = true;
@@ -252,6 +228,8 @@ test('a successful request emits exactly one log line containing the question te
 });
 
 test('a refused (ungrounded) request emits a log line with grounded: false', async () => {
+  globalThis.fetch = async () => groqSuccessResponse('NO_INFO');
+
   const message = 'Can you recommend a good pizza restaurant nearby?';
   const req = makeRequest(message);
   await handler(req);
