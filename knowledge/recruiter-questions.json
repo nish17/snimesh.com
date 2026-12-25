@@ -3,7 +3,8 @@
     {
       "question": "What is his current job?",
       "facts": {
-        "work-current": "currently works as an SSE (Senior Software Engineer) at BrowserStack"
+        "work-status": "ended in July 2026",
+        "work-4": "from August 2025 to July 2026"
       }
     },
     {
@@ -72,15 +73,27 @@
     {
       "question": "How many years of experience does he have?",
       "facts": {
-        "work-summary": "more than five years"
+        "work-summary": "about five and a half years"
       }
     },
     {
       "question": "What companies has he worked at?",
       "facts": {
-        "work-current": "BrowserStack",
+        "work-4": "BrowserStack",
         "work-1": "Nova Benefits",
         "work-3": "TapChief"
+      }
+    },
+    {
+      "question": "What did he do at BrowserStack?",
+      "facts": {
+        "work-4": "Dynamic Wait (AutoWait)"
+      }
+    },
+    {
+      "question": "Does he use AI coding tools?",
+      "facts": {
+        "work-4": "Claude Code"
       }
     },
     {

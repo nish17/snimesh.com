@@ -4,8 +4,12 @@
     "text": "Nimesh holds a Bachelor of Technology (B.Tech) degree in Information & Communication Technology from Pandit Deendayal Petroleum University (PDPU, now Pandit Deendayal Energy University) in Gandhinagar, Gujarat, India. He started in August 2016 and graduated in 2020."
   },
   {
-    "id": "work-current",
-    "text": "Nimesh currently works as an SSE (Senior Software Engineer) at BrowserStack, a role he started in August 2025. Details of his work there are not listed here."
+    "id": "work-status",
+    "text": "The most recent role listed for Nimesh, at BrowserStack, ended in July 2026. What he has done since then, including any current job, is not listed here; he can be asked directly by email."
+  },
+  {
+    "id": "work-4",
+    "text": "Nimesh worked as an SSE (Senior Software Engineer) at BrowserStack from August 2025 to July 2026. He engineered core backend capabilities for the Enterprise Low-Code Automation (ELCA) platform, closing key feature gaps with competing tools. He designed and shipped Dynamic Wait (AutoWait), an adaptive waiting mechanism that adjusts test execution timing to a website's real-time state, reducing flaky test failures and unnecessary wait times. He hardened production security with rate limiting and route-based domain whitelisting, mitigating spam and bot attacks against the team's services. He also adopted Claude Code in his daily development workflow, which sped up scaffolding and iteration on ELCA features."
   },
   {
     "id": "work-1",
@@ -21,7 +25,7 @@
   },
   {
     "id": "work-summary",
-    "text": "Nimesh has more than five years of full-time engineering experience: Nova Benefits from November 2020 to April 2025, then BrowserStack since August 2025. Before that he did a four-month internship at TapChief."
+    "text": "Nimesh has about five and a half years of full-time engineering experience: Nova Benefits from November 2020 to April 2025, then BrowserStack from August 2025 to July 2026. Before that he did a four-month internship at TapChief."
   },
   {
     "id": "skill-1",

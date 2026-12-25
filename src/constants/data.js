@@ -1,11 +1,11 @@
 export const experiences = [
   {
     "from": "August 2025",
-    "to": "Present",
+    "to": "July 2026",
     "role": "SSE",
     "company": "BrowserStack",
     "url": "https://www.browserstack.com/",
-    "description": ""
+    "description": "Engineered core backend capabilities for the Enterprise Low-Code Automation (ELCA) platform, closing key feature gaps with competing tools. Designed and shipped Dynamic Wait (AutoWait), an adaptive waiting mechanism that adjusts test execution timing to a website's real-time state, reducing flaky test failures and unnecessary wait times. Hardened production security by implementing rate limiting and route-based domain whitelisting, mitigating spam and bot attacks against the team's services. Adopted Claude Code as part of the daily development workflow, accelerating scaffolding and iteration cycles across ELCA feature development."
   },
   {
     "from": "November 2022",
