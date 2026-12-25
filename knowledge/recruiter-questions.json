@@ -1,0 +1,128 @@
+{
+  "answerable": [
+    {
+      "question": "What is his current job?",
+      "facts": {
+        "work-current": "currently works as an SSE (Senior Software Engineer) at BrowserStack"
+      }
+    },
+    {
+      "question": "What degree does he have?",
+      "facts": {
+        "edu-1": "Bachelor of Technology"
+      }
+    },
+    {
+      "question": "Where did he study?",
+      "facts": {
+        "edu-1": "Pandit Deendayal"
+      }
+    },
+    {
+      "question": "How can I reach him?",
+      "facts": {
+        "contact-1": "nimesh3536@gmail.com"
+      }
+    },
+    {
+      "question": "Does he have a LinkedIn or GitHub?",
+      "facts": {
+        "contact-1": "linkedin.com/in/nish17"
+      }
+    },
+    {
+      "question": "Is he good with JavaScript?",
+      "facts": {
+        "skill-1": "JavaScript"
+      }
+    },
+    {
+      "question": "Does he know React?",
+      "facts": {
+        "skill-2": "React"
+      }
+    },
+    {
+      "question": "What is his tech stack?",
+      "facts": {
+        "skill-1": "Node.js",
+        "skill-2": "React",
+        "skill-3": "AWS"
+      }
+    },
+    {
+      "question": "Has he worked with Kubernetes?",
+      "facts": {
+        "work-1": "Kubernetes migration",
+        "skill-3": "Kubernetes"
+      }
+    },
+    {
+      "question": "Any monitoring or observability experience?",
+      "facts": {
+        "work-2": "Grafana, Loki, and Prometheus"
+      }
+    },
+    {
+      "question": "Which databases has he used?",
+      "facts": {
+        "skill-1": "PostgreSQL"
+      }
+    },
+    {
+      "question": "How many years of experience does he have?",
+      "facts": {
+        "work-summary": "more than five years"
+      }
+    },
+    {
+      "question": "What companies has he worked at?",
+      "facts": {
+        "work-current": "BrowserStack",
+        "work-1": "Nova Benefits",
+        "work-3": "TapChief"
+      }
+    },
+    {
+      "question": "What did he build at Nova Benefits?",
+      "facts": {
+        "work-1": "insurance APIs",
+        "work-2": "notification engine"
+      }
+    },
+    {
+      "question": "Has he mentored anyone?",
+      "facts": {
+        "work-1": "mentored junior developers"
+      }
+    },
+    {
+      "question": "Tell me about his side projects",
+      "facts": {
+        "proj-1": "Big Basket Notifier",
+        "proj-2": "PDPU Scheduler",
+        "proj-5": "YouTube Playlist Sorter"
+      }
+    },
+    {
+      "question": "Has he won any awards?",
+      "facts": {
+        "award-1": "Rising Star in Voice"
+      }
+    },
+    {
+      "question": "Does he do public speaking?",
+      "facts": {
+        "award-4": "tech speaker"
+      }
+    }
+  ],
+  "notCovered": [
+    "What is his salary expectation?",
+    "What is his notice period?",
+    "Does he need visa sponsorship?",
+    "Is he married?",
+    "Can you recommend a good pizza restaurant nearby?",
+    "What is the weather in Mumbai?"
+  ]
+}

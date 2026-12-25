@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "NODE_OPTIONS= parcel src/index.html",
     "build": "rm -rf dist && NODE_OPTIONS= parcel build src/index.html",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test knowledge/facts.test.mjs netlify/functions/chat/chat.test.mjs"
   },
   "keywords": [],
   "author": "Nimesh Solanki <nimesh3536@gmail.com> (https://www.snimesh.com/)",
